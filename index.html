@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erika Sastre, bioinformatician</title>
+<meta name="description" content="Erika Sastre, bioinformatician. Bacterial genome evolution, mobile genetic elements and toxins, studied with reproducible Nextflow pipelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --navy:#14284b;
+  --bg:light-dark(#ffffff,#0a1120);
+  --alt:light-dark(#eef3fa,#111c31);
+  --ink:light-dark(#14284b,#e8eef8);
+  --soft:light-dark(#4a5a75,#a9b6cc);
+  --line:light-dark(#d6dfeb,#22345a);
+  --accent:light-dark(#d9473a,#ff7a6b);
+  --teal:#4fd1c5;
+  --sky:#8ab4ff;
+  --coral:#ff6b57;
+  --c1:#2bb3a3;--c2:#5b8def;--c3:#ff6b57;--c4:#9b7be0;--c5:#4fbf6b;--c6:#f06ba8;
+  --dark:#0b1a33;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,Inter,sans-serif;line-height:1.1;margin:0}
+h2{font-size:clamp(28px,3.2vw,36px);font-weight:800;margin-bottom:24px}
+h3{font-size:18px;font-weight:700}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:4px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--alt)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+
+/* top bar and hero, navy in both themes */
+header{background:var(--navy);color:#fff}
+nav{display:flex;align-items:center;gap:24px;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+nav b{font-family:Manrope,sans-serif;font-size:17px;flex:none}
+nav .scroll{display:flex;gap:4px;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;color:#c9d6ee;font-size:15px;padding:10px;border-radius:8px}
+nav .scroll a:hover{color:#fff;background:#ffffff14}
+.scroll{overflow-x:auto;scrollbar-width:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.who{display:flex;align-items:center;gap:24px;margin-bottom:24px}
+.me{width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid var(--coral);flex:none}
+.hero h1{font-size:clamp(38px,5.2vw,60px);font-weight:800;line-height:1.02}
+.role{font:600 clamp(18px,2vw,22px) Manrope,sans-serif;color:var(--teal);margin-top:10px}
+.lead{font-size:18px;color:#d6e0f2;max-width:34em}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid #ffffff55;color:#fff}
+.btn:hover{background:#ffffff18}
+.btn.main{background:#fff;color:var(--navy);border-color:#fff}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.where{color:#c9d6ee;font-size:15px;margin-left:4px}
+.map{width:100%;max-width:520px;justify-self:center;margin:0}
+.map svg{width:100%;height:auto;display:block}
+.map text{font:500 19px Inter,sans-serif;fill:#d6e0f2}
+.map .big{font:800 22px Manrope,sans-serif;fill:#fff}
+.note{font-size:13px;color:#93a4c4;text-align:center}
+
+/* research themes */
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.theme h3{font-size:18px;margin-bottom:14px;background:var(--c);color:var(--dark);padding:12px 34px 12px 16px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 50%,calc(100% - 20px) 100%,0 100%)}
+.theme p{color:var(--soft)}
+
+/* gene tracks */
+.track{display:block;width:100%;height:30px;margin-bottom:28px}
+footer .track{margin:0 0 18px}
+/* experience */
+.job{padding:16px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job h3{display:flex;align-items:center;gap:10px}
+.job h3::before{content:"";flex:none;width:26px;height:14px;background:var(--c);clip-path:polygon(0 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,0 100%)}
+.job .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.when{color:var(--soft);font-size:14px}
+.org{color:var(--accent);font-weight:600;font-size:15px;margin:2px 0 6px}
+.job p:last-child{color:var(--soft);font-size:15px}
+
+/* projects */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+.card h3 a{text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{color:var(--soft);font-size:15px}
+.card .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.state{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
+.alt .chips span{background:var(--bg)}
+.card .chips{margin-top:auto;padding-top:6px}
+
+/* publications */
+.pub{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,56px) minmax(0,1fr);gap:16px}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.yr{font:800 18px Manrope,sans-serif;color:var(--accent)}
+.pub h3{font-size:16px;margin-bottom:4px}
+.pub p{color:var(--soft);font-size:14px}
+
+/* skills and education */
+.skills div+div{margin-top:16px}
+.skills h3{font-size:15px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.skills h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.skills .chips span{background:color-mix(in srgb,var(--c) 16%,var(--bg));border-color:color-mix(in srgb,var(--c) 50%,var(--bg))}
+.deg+.deg{margin-top:18px}
+.deg p{color:var(--soft);font-size:15px}
+.small{margin-top:24px;font-size:15px;color:var(--soft)}
+.small b{color:var(--ink)}
+
+footer{background:var(--navy);color:#c9d6ee;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:#fff}
+
+@media(max-width:860px){
+  .hero,.split{grid-template-columns:minmax(0,1fr)}
+  .themes{grid-template-columns:minmax(0,1fr)}
+  .map{max-width:400px}
+  nav .scroll{display:none}
+}
+@media(max-width:480px){
+  .who{flex-direction:column;align-items:flex-start;gap:16px}
+  .me{width:96px;height:96px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Main">
+    <b>Erika Sastre</b>
+    <div class="scroll">
+      <a href="#research">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#publications">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </div>
+  </nav>
+
+  <div class="band" style="padding-top:clamp(16px,3vw,40px)">
+    <div class="wrap hero">
+      <div>
+        <div class="who">
+          <img class="me" src="photo.jpg" alt="Portrait of Erika Sastre" width="140" height="140">
+          <div>
+            <h1>Erika Sastre</h1>
+            <p class="role">Bioinformatician, bacterial genomics</p>
+          </div>
+        </div>
+        <p class="lead">I study how bacterial genomes are organised and how they change, from mobile genetic elements to toxins and repeat proteins. I build the reproducible, tested pipelines that make those analyses trustworthy.</p>
+        <div class="links">
+          <a class="btn main" href="https://github.com/ErikaBioInfo">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/erikacastanedas">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.15C0 .52.52 0 1.18 0h13.64C15.48 0 16 .52 16 1.15v13.7c0 .63-.52 1.15-1.18 1.15H1.18C.52 16 0 15.48 0 14.85V1.15zM4.94 13.4V6.17H2.54v7.23h2.4zM3.74 5.18c.84 0 1.36-.55 1.36-1.25-.02-.71-.52-1.25-1.34-1.25-.82 0-1.36.54-1.36 1.25 0 .7.52 1.25 1.33 1.25h.01zm4.91 8.22V9.36c0-.21.02-.43.08-.58.17-.43.57-.88 1.23-.88.87 0 1.22.66 1.22 1.63v3.87h2.4V9.25c0-2.22-1.18-3.25-2.76-3.25-1.27 0-1.84.7-2.16 1.2v.02h-.01l.01-.02V6.17h-2.4c.03.68 0 7.23 0 7.23h2.4z"/></svg>
+            LinkedIn
+          </a>
+          <span class="where">Manchester, UK</span>
+        </div>
+      </div>
+
+      <figure class="map">
+        <svg id="genome" viewBox="-360 -280 720 560" role="img" aria-label="Illustrated circular bacterial genome map with forward and reverse genes, GC skew and mobile genetic elements"></svg>
+        <figcaption class="note">Illustrative genome map, genes coloured by functional category, not real data</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="research">
+    <div class="wrap">
+      <svg class="track" data-seed="3" aria-hidden="true"></svg>
+      <h2>Research</h2>
+      <div class="themes">
+        <div class="theme" style="--c:var(--c3)">
+          <h3>Genome plasticity in <i>Orientia</i></h3>
+          <p>Mobile genetic elements (RAGEs), pangenome and synteny across strains of the scrub typhus pathogen, and a structural classification of its ankyrin-repeat proteins. Manuscript in preparation.</p>
+        </div>
+        <div class="theme" style="--c:var(--c1)">
+          <h3>Bacterial toxins and small proteins</h3>
+          <p>Diversity, distribution and genomic localisation of the Hok toxin family, with ORF prediction and phylogenetics of small protein homologs.</p>
+        </div>
+        <div class="theme" style="--c:var(--c4)">
+          <h3>Machine learning on genomic data</h3>
+          <p>Classifying sex-linked contigs from assemblies (MSc thesis) and finding predictive variants for early prostate cancer diagnosis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="experience">
+    <div class="wrap split">
+      <div>
+        <svg class="track" data-seed="5" aria-hidden="true"></svg>
+      <h2>Experience</h2>
+        <div id="jobs"></div>
+      </div>
+      <div id="publications">
+        <svg class="track" data-seed="6" aria-hidden="true"></svg>
+        <h2>Publications</h2>
+        <div id="pubs"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <svg class="track" data-seed="8" aria-hidden="true"></svg>
+      <h2>Open-source projects</h2>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="skills">
+    <div class="wrap split">
+      <div>
+        <svg class="track" data-seed="11" aria-hidden="true"></svg>
+      <h2>Skills</h2>
+        <div class="skills" id="skillset"></div>
+      </div>
+      <div>
+        <svg class="track" data-seed="14" aria-hidden="true"></svg>
+        <h2>Education</h2>
+        <div class="deg">
+          <h3>MSc Bioinformatics, 2022 to 2024</h3>
+          <p>Wageningen University &amp; Research, Netherlands</p>
+        </div>
+        <div class="deg">
+          <h3>BSc Biology, 2011 to 2017</h3>
+          <p>Universidad de Caldas, Colombia. Thesis on <i>Amblyomma</i> ticks, vectors of Rickettsiales bacteria.</p>
+        </div>
+        <p class="small"><b>Scholarships:</b> MINTIC Colombia (2022), Russian Government Open Doors (2021), Alejandro Ángel Escobar Foundation (2016).</p>
+        <p class="small"><b>Languages:</b> Spanish, native. English, C1.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><svg class="track" data-seed="21" aria-hidden="true"></svg></div>
+  <div class="wrap">
+    <span>© 2026 Erika Sastre</span>
+    <span>Built with HTML and CSS, hosted on GitHub Pages. <a href="https://github.com/ErikaBioInfo/ErikaBioInfo.github.io">Source</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const jobs = [
+    {c:3, when:"2025 to 2026", role:"Bioinformatician", org:"CIMR, Cambridge, UK",
+     text:"Genome assembly, annotation and comparative genomics of <i>Orientia</i> with Nextflow pipelines on HPC, validated against reference genomes."},
+    {c:4, when:"2025", role:"Consultant", org:"University of Granada, Spain (remote)",
+     text:"Variant and clinical data analysis with machine learning for early prostate cancer diagnosis."},
+    {c:1, when:"2024", role:"Bioinformatics intern", org:"INSERM, France",
+     text:"ORF prediction, homolog classification and phylogenetics of small bacterial proteins."},
+    {c:2, when:"2019 to 2021", role:"Earlier roles", org:"University of Nariño and Seganest, Colombia",
+     text:"SARS-CoV-2 diagnostics and viral genome analysis, and R Shiny dashboards of clinical data."}
+  ];
+  document.getElementById("jobs").innerHTML = jobs.map(j => `
+    <div class="job" style="--c:var(--c${j.c})">
+      <div class="top"><h3>${j.role}</h3><span class="when">${j.when}</span></div>
+      <p class="org">${j.org}</p>
+      <p>${j.text}</p>
+    </div>`).join("");
+
+  const pubs = [
+    {yr:"2025", title:"The Hok bacterial toxin: diversity, toxicity, distribution and genomic localization", note:"Co-author. bioRxiv preprint.", doi:"10.1101/2025.08.07.668861"},
+    {yr:"2022", title:"Characteristics and clinical outcomes of patients with COVID-19 in the first wave in Cali, Colombia", note:"Peer-reviewed article.", doi:"10.1016/j.acci.2021.12.002"},
+    {yr:"Soon", title:"Comparative genomics and mobile genetic elements of Orientia", note:"Manuscript in preparation, with the Nextflow pipelines.", doi:""},
+    {yr:"Soon", title:"Machine learning for early prostate cancer diagnosis from genomic variants", note:"Manuscript in preparation.", doi:""}
+  ];
+  document.getElementById("pubs").innerHTML = pubs.map(p => `
+    <div class="pub">
+      <div class="yr">${p.yr}</div>
+      <div><h3>${p.title}</h3>
+      <p>${p.note}${p.doi ? ` <a href="https://doi.org/${p.doi}">doi:${p.doi}</a>` : ""}</p></div>
+    </div>`).join("");
+
+  const projects = [
+    {name:"variant_calling", url:"https://github.com/ErikaBioInfo/variant_calling", state:"2026",
+     text:"Short-read variant calling in Nextflow DSL2. The run fails if recall or precision against a truth set drops below a threshold.",
+     tags:["Nextflow","bcftools","nf-test","pytest","CI"]},
+    {name:"microbial-annotation-db", url:"https://github.com/ErikaBioInfo/microbial-annotation-db", state:"In progress",
+     text:"Bakta annotation of <i>Enterobacter bugandensis</i> from the International Space Station and Earth, loaded into PostgreSQL with SQL quality checks.",
+     tags:["Nextflow","Bakta","PostgreSQL","Python"]},
+    {name:"WYtigger", url:"https://github.com/ErikaBioInfo/WYtigger", state:"MSc thesis",
+     text:"Machine learning classifier for autosomal and sex-linked contigs in genome assemblies.",
+     tags:["Python","Machine learning"]}
+  ];
+  document.getElementById("cards").innerHTML = projects.map(p => `
+    <article class="card">
+      <div class="head"><h3><a href="${p.url}">${p.name}</a></h3><span class="state">${p.state}</span></div>
+      <p>${p.text}</p>
+      <div class="chips">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+    </article>`).join("");
+
+  const skills = [
+    [1, "Genomics", ["Assembly","Annotation","Pangenomics","Synteny","Phylogenetics","Variant calling","AlphaFold"]],
+    [2, "Workflows", ["Nextflow","Docker","Singularity","Conda","HPC","GitHub Actions"]],
+    [4, "Code and testing", ["Python","R","Bash","SQL","pytest","nf-test"]],
+    [6, "Data", ["Machine learning","R Shiny","RefSeq","UniProt","Pfam"]]
+  ];
+  document.getElementById("skillset").innerHTML = skills.map(([c, g, list]) => `
+    <div style="--c:var(--c${c})"><h3>${g}</h3><div class="chips">${list.map(s => `<span>${s}</span>`).join("")}</div></div>`).join("");
+
+  // Gene tracks: rows of gene arrows on a backbone, drawn at the element's width
+  const tracks = [...document.querySelectorAll(".track")];
+  const geneTrack = el => {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w) return;
+    let sd = Number(el.dataset.seed) || 1;
+    const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const small = h < 24, head = small ? 6 : 9, top = 3, bot = h - 3, mid = h / 2;
+    let g = `<line x1="0" x2="${w}" y1="${mid}" y2="${mid}" stroke="var(--line)" stroke-width="2"/>`;
+    let x = r() * 20;
+    while (x < w - 20) {
+      const len = Math.min((small ? 14 : 28) + r() * (small ? 40 : 110), w - x);
+      const col = `var(--c${1 + Math.floor(r() * 6)})`;
+      const fwd = r() > 0.4, hd = Math.min(head, len / 2);
+      const d = fwd
+        ? `M${x} ${top}H${x + len - hd}L${x + len} ${mid}L${x + len - hd} ${bot}H${x}Z`
+        : `M${x + len} ${top}H${x + hd}L${x} ${mid}L${x + hd} ${bot}H${x + len}Z`;
+      g += `<path d="${d}" fill="${col}"/>`;
+      x += len + 4 + r() * (small ? 8 : 22);
+    }
+    el.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    el.innerHTML = g;
+  };
+  const trackObserver = new ResizeObserver(entries => entries.forEach(e => geneTrack(e.target)));
+  tracks.forEach(t => trackObserver.observe(t));
+
+  // Illustrative circular genome map
+  const svg = document.getElementById("genome");
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const pt = (r, a) => [r * Math.sin(a), -r * Math.cos(a)];
+  const arc = (r1, r2, a1, a2) => {
+    const big = a2 - a1 > Math.PI ? 1 : 0;
+    const [x1, y1] = pt(r2, a1), [x2, y2] = pt(r2, a2), [x3, y3] = pt(r1, a2), [x4, y4] = pt(r1, a1);
+    return `M${x1} ${y1}A${r2} ${r2} 0 ${big} 1 ${x2} ${y2}L${x3} ${y3}A${r1} ${r1} 0 ${big} 0 ${x4} ${y4}Z`;
+  };
+  const TAU = Math.PI * 2;
+  let out = `<circle r="196" fill="none" stroke="#ffffff22"/><circle r="150" fill="none" stroke="#ffffff55" stroke-width="2"/>`;
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * TAU, [x1, y1] = pt(200, a), [x2, y2] = pt(i % 5 ? 205 : 212, a);
+    out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffffff55"/>`;
+  }
+  const mobile = [[0.62, 0.66], [1.95, 2.02], [3.55, 3.6], [4.9, 4.97]];
+  let a = 0;
+  while (a < TAU - 0.02) {
+    const len = 0.02 + rnd() * 0.05, fwd = rnd() > 0.45;
+    const inMob = mobile.some(([s, e]) => a >= s && a <= e);
+    const cat = [1, 2, 4, 5, 6, 1, 2][Math.floor(rnd() * 7)];
+    const col = inMob ? "var(--coral)" : `var(--c${cat})`;
+    out += fwd || inMob ? `<path d="${arc(172, 192, a, a + len)}" fill="${col}"/>` : `<path d="${arc(154, 170, a, a + len)}" fill="${col}"/>`;
+    a += len + 0.006;
+  }
+  for (const [s, e] of mobile) out += `<path d="${arc(150, 196, s - 0.02, e + 0.02)}" fill="var(--coral)" opacity=".35"/>`;
+  for (let i = 0; i < 180; i++) {
+    const t = i / 180 * TAU, v = Math.sin(t) * 10 + (rnd() - 0.5) * 14;
+    out += `<path d="${arc(118, 118 + Math.max(0, v), t, t + TAU / 180)}" fill="#ffffff70"/>`;
+    if (v < 0) out += `<path d="${arc(118 + v, 118, t, t + TAU / 180)}" fill="#ffffff30"/>`;
+  }
+  const label = (ang, r1, r2, text, anchor) => {
+    const [x1, y1] = pt(r1, ang), [x2, y2] = pt(r2, ang);
+    const dx = anchor === "start" ? 6 : -6;
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffffffaa"/><text x="${x2 + dx}" y="${y2 + 6}" text-anchor="${anchor}">${text}</text>`;
+  };
+  out += label(0.64, 198, 240, "mobile element", "start");
+  out += label(1.3, 192, 232, "forward genes", "start");
+  out += label(2.6, 162, 238, "reverse genes", "start");
+  out += label(5.4, 128, 234, "GC skew", "end");
+  out += `<text class="big" text-anchor="middle" y="-4">Bacterial</text><text class="big" text-anchor="middle" y="22">chromosome</text>`;
+  svg.innerHTML = out;
+}
+</script>
+</body>
+</html>
